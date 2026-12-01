@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Prepara presupuestos y calcula el margen de tus proyectos con MARGEN Studio by Way Up.">
+  <title>MARGEN Studio · Way Up</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ivory: #faf9f6;
+      --ink: #10152b;
+      --muted: #465069;
+      --blue: #0029ff;
+      font-family: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--ivory);
+    }
+    .page {
+      width: min(100% - 72px, 1280px);
+      margin-inline: auto;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    .site-header, .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .site-header {
+      min-height: 90px;
+      border-bottom: 1px solid #dfe1e9;
+    }
+    .wordmark {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.055em;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .wordmark strong { color: var(--blue); }
+    .wordmark span {
+      font-size: 12px;
+      letter-spacing: .035em;
+      color: var(--muted);
+      font-weight: 650;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .brand img { width: 40px; height: 40px; object-fit: contain; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 78px);
+      align-items: center;
+      padding-block: clamp(36px, 6vh, 85px);
+    }
+    .intro { padding-inline-start: clamp(0px, 1.6vw, 24px); }
+    h1 {
+      font-size: clamp(3.2rem, 6.05vw, 6.3rem);
+      line-height: .96;
+      letter-spacing: -.085em;
+      font-weight: 770;
+      margin: 0;
+      max-width: 10ch;
+      text-wrap: balance;
+    }
+    h1 span { color: var(--blue); }
+    .intro p {
+      max-width: 36ch;
+      font-size: clamp(1.05rem, 1.45vw, 1.26rem);
+      line-height: 1.55;
+      color: var(--muted);
+      margin-block: 27px 31px;
+    }
+    .enter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 12px 25px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 8px 18px #0029ff27, inset 0 1px 0 #ffffff60;
+      transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    .enter:hover {
+      background: #001fca;
+      box-shadow: 0 11px 22px #0029ff35;
+      transform: translateY(-2px);
+    }
+    .enter:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+    .preview {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border-radius: clamp(23px, 3.2vw, 43px);
+      margin: 0;
+      min-height: clamp(395px, 42vw, 565px);
+      padding: clamp(24px, 4vw, 60px);
+      color: white;
+      background:
+        radial-gradient(ellipse at 87% 14%, #8885ff 0, transparent 52%),
+        radial-gradient(ellipse at 1% 98%, #0029ff 9%, transparent 62%),
+        linear-gradient(143deg, #11207e 11%, #1b30df 48%, #2d30a7 90%);
+      border: 1px solid #292de8;
+      box-shadow: 0 16px 38px #19199a22, inset 0 1px 0 #ffffff60;
+    }
+    .preview::before {
+      content: "";
+      position: absolute;
+      inset: -10%;
+      z-index: -2;
+      background-image: linear-gradient(#ffffff19 1px, transparent 1px), linear-gradient(90deg, #ffffff19 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(ellipse, #000 29%, transparent 80%);
+      transform: rotate(-15deg);
+    }
+    .preview::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 102%;
+      aspect-ratio: 1.2;
+      border-radius: 50%;
+      left: 20%;
+      top: -19%;
+      transform: rotate(-25deg);
+      border: 1px solid #ffffff50;
+      box-shadow: 0 0 0 34px #ffffff10, 0 0 0 69px #ffffff0a;
+    }
+    .glass {
+      width: min(100%, 410px);
+      position: relative;
+      border-radius: 25px;
+      padding: clamp(20px, 3vw, 32px);
+      background: linear-gradient(148deg, #2936b7da, #1d2b92db);
+      border: 1px solid #ffffff69;
+      box-shadow: 0 28px 65px #070d5470, inset 0 1px 0 #ffffff44;
+    }
+    @supports (backdrop-filter: blur(16px)) {
+      .glass {
+        background: linear-gradient(148deg, #bfc9ff3a, #101c867d);
+        backdrop-filter: blur(16px);
+      }
+    }
+    .card-label { font-size: 14px; font-weight: 600; color: #f0f0ff; }
+    .card-title { font-size: 20px; font-weight: 680; margin-top: 6px; }
+    .total {
+      margin-block: 24px 21px;
+      font-size: clamp(2.55rem, 4.7vw, 4.1rem);
+      line-height: 1;
+      font-weight: 750;
+      letter-spacing: -.07em;
+      white-space: nowrap;
+    }
+    .total small { display: block; font-size: 14px; letter-spacing: 0; font-weight: 500; margin-top: 9px; }
+    .bar {
+      display: flex;
+      width: 100%;
+      height: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff4d;
+    }
+    .bar span { width: 40%; margin-left: auto; background: #dce5ff; }
+    .metrics {
+      margin: 16px 0 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .metrics div {
+      padding: 12px;
+      border: 1px solid #ffffff38;
+      border-radius: 10px;
+      background: #171d814d;
+    }
+    .metrics dt { color: #f1f1ff; }
+    .metrics dd { margin: 4px 0 0; font-size: 19px; font-weight: 720; }
+    .site-footer {
+      border-top: 1px solid #dfe1e9;
+      min-height: 66px;
+      padding-block: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; gap: 36px; }
+      .intro { padding: 0; }
+      h1 { font-size: clamp(3.25rem, 10.1vw, 5.3rem); }
+      .preview { min-height: 360px; }
+    }
+    @media (max-width: 480px) {
+      .page { width: calc(100% - 36px); }
+      .site-header { min-height: 68px; }
+      main { padding-block: 36px 29px; }
+      .intro p { margin-block: 20px 24px; }
+      .preview { padding: 18px; min-height: 0; }
+      .glass { padding: 19px; border-radius: 19px; }
+      .metrics div { padding: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .enter { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="wordmark">margen<strong>.</strong><span>STUDIO</span></div>
+      <div class="brand">by <img src="/assets/wayup.svg" alt="Way Up" width="40" height="40"></div>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome-title">
+        <h1 id="welcome-title">Presupuesta <span>con margen.</span></h1>
+        <p>Calcula tus costes, decide cuánto cobrar y prepara un presupuesto listo para enviar.</p>
+        <a class="enter" href="/app">Entrar en MARGEN Studio</a>
+      </section>
+      <figure class="preview" aria-label="Ejemplo de un presupuesto en MARGEN Studio">
+        <div class="glass">
+          <div class="card-label">Presupuesto de ejemplo</div>
+          <div class="card-title">Diseño web</div>
+          <div class="total">1.800 €<small>Precio sin IVA</small></div>
+          <div class="bar" aria-hidden="true"><span></span></div>
+          <dl class="metrics">
+            <div><dt>Costes previstos</dt><dd>1.080 €</dd></div>
+            <div><dt>Margen estimado</dt><dd>40 %</dd></div>
+          </dl>
+        </div>
+      </figure>
+    </main>
+    <footer class="site-footer">
+      <span>MARGEN Studio by Way Up</span>
+      <span>Presupuestos y rentabilidad</span>
+    </footer>
+  </div>
+</body>
+</html>

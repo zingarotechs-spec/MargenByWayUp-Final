@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Simulador de suscripciones · MARGEN Studio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #10152b;
+      --blue: #0029ff;
+      --muted: #46516b;
+      font: 16px/1.5 "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 98% 22%, #dce5ff, transparent 62%),
+        linear-gradient(155deg, #faf9f6 10%, #edf2ff 68%, #fafbff 100%);
+    }
+    a { color: #1737a2; text-underline-offset: .17em; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    header, main { width: min(100% - 48px, 1060px); margin-inline: auto; }
+    header {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid #bdcae9;
+    }
+    header a { font-weight: 750; color: var(--ink); }
+    header img { width: 42px; height: 42px; }
+    main { padding-block: clamp(24px, 5vw, 62px); }
+    .hero {
+      padding: clamp(24px, 4vw, 52px);
+      border-radius: 26px;
+      color: #fff;
+      background: radial-gradient(ellipse at 100% 5%, #6155e9, transparent 62%),
+        linear-gradient(120deg, #14216c, #092cd6 70%, #30339e);
+      border: 1px solid #3044ce;
+      box-shadow: 0 16px 38px #132a9029, inset 0 1px 0 #ffffff60;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(2.1rem, 5vw, 3.65rem); line-height: 1.05; letter-spacing: -.06em; }
+    .hero p { margin: 0; max-width: 59ch; color: #f0f3ff; }
+    .simulation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 21px; }
+    .glass {
+      padding: clamp(20px, 3vw, 32px);
+      border: 1px solid #b7c9f0;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fffffff0, #f7faffc4);
+      box-shadow: 0 12px 32px #152b7d14, inset 0 1px 0 #fff;
+    }
+    @supports (backdrop-filter: blur(12px)) { .glass { backdrop-filter: blur(12px); } }
+    h2 { margin: 0 0 15px; font-size: 1.4rem; letter-spacing: -.035em; }
+    label { display: block; font-size: .92rem; font-weight: 700; margin-top: 14px; }
+    select, button { font: inherit; }
+    select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1px solid #a7b6dc;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+    button {
+      margin-top: 20px;
+      min-height: 46px;
+      padding: 9px 16px;
+      border: 1px solid var(--blue);
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 720;
+      cursor: pointer;
+    }
+    button:hover { background: #001fca; }
+    .result p { color: var(--muted); margin: 0 0 18px; }
+    dl { margin: 0; }
+    dl > div {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 0;
+      border-top: 1px solid #c9d4ed;
+    }
+    dd { margin: 0; font-weight: 750; }
+    [data-result=enabled] { color: #124d40; }
+    [data-result=disabled] { color: #6b4050; }
+    @media (max-width: 690px) {
+      header, main { width: calc(100% - 32px); }
+      .simulation { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">Inicio de MARGEN Studio</a>
+    <img src="/assets/wayup.svg" alt="Way Up" width="42" height="42">
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">Simulador de suscripciones</h1>
+      <p>Prueba qué acceso tendría cada plan según el estado del pago. La simulación no cambia tu cuenta ni genera cobros.</p>
+    </section>
+    <div class="simulation">
+      <form class="glass" action="/suscripciones" method="get" aria-labelledby="test-title">
+        <h2 id="test-title">Probar un caso</h2>
+        <label for="plan">Plan</label>
+        <select id="plan" name="plan">{{plan_options}}</select>
+        <label for="estado">Estado de la suscripción</label>
+        <select id="estado" name="estado">{{state_options}}</select>
+        <button type="submit">Ver acceso</button>
+      </form>
+      <section class="glass result" aria-labelledby="result-title">
+        <h2 id="result-title">Acceso simulado</h2>
+        <p>{{plan_label}} · {{state_label}}</p>
+        <dl>
+          <div><dt>Editor de presupuestos</dt><dd data-result="{{editor_indicator}}">{{editor_access}}</dd></div>
+          <div><dt>Sugerencias con IA</dt><dd data-result="{{ai_indicator}}">{{ai_access}}</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

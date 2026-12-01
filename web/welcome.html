@@ -60,6 +60,7 @@
       font-size: 13px;
       font-weight: 650;
     }
+    .header-details { display: flex; align-items: center; gap: 16px; }
     .brand img { width: 40px; height: 40px; object-fit: contain; }
     main {
       display: grid;
@@ -105,6 +106,14 @@
       box-shadow: 0 11px 22px #0029ff35;
       transform: translateY(-2px);
     }
+    .welcome-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px 20px; }
+    .subscription-link {
+      color: #1737a2;
+      font-size: 14px;
+      font-weight: 700;
+      text-underline-offset: .18em;
+    }
+    .subscription-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
     .enter:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
     .preview {
       position: relative;
@@ -197,6 +206,61 @@
     }
     .metrics dt { color: #f1f1ff; }
     .metrics dd { margin: 4px 0 0; font-size: 19px; font-weight: 720; }
+    .welcome-actions .studio-link {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      padding-inline: 14px;
+      border-radius: 10px;
+      border: 1px solid #bdcaeb;
+      color: #1737a2;
+      background: #ffffffa6;
+      font-size: 14px;
+      font-weight: 720;
+      text-decoration: none;
+    }
+    .studio-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .trial {
+      grid-column: 1 / -1;
+      scroll-margin-top: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+      gap: clamp(20px, 4vw, 56px);
+      padding: clamp(18px, 4vw, 44px);
+      border: 1px solid #b7c9f0;
+      border-radius: 24px;
+      background: linear-gradient(130deg, #edf2ff, #ffffffeb 66%);
+      box-shadow: 0 14px 36px #152b7d12, inset 0 1px 0 #fff;
+    }
+    .trial h2 { margin: 0 0 12px; font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.06; letter-spacing: -.055em; }
+    .trial h3 { margin: 19px 0 8px; }
+    .trial p { color: var(--muted); line-height: 1.55; margin: 0 0 12px; }
+    .trial label { display: block; font-size: 14px; font-weight: 700; }
+    .trial textarea {
+      width: 100%;
+      min-height: 116px;
+      padding: 12px;
+      margin: 7px 0 9px;
+      resize: vertical;
+      border: 1px solid #a7b6dc;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    .trial textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .trial .privacy { font-size: 13px; }
+    .trial button { min-height: 46px; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+    .trial [hidden] { display: none; }
+    .trial button:disabled { opacity: .63; cursor: not-allowed; transform: none; }
+    .trial #trial-status { margin-top: 12px; color: #1737a2; }
+    .trial #trial-status:empty { display: none; }
+    .trial-results { grid-column: 2; overflow-wrap: anywhere; }
+    .trial-results ul { margin-block: 0 10px; padding-left: 22px; }
+    @media (max-width: 820px) {
+      .trial { grid-template-columns: minmax(0, 1fr); }
+      .trial-results { grid-column: 1; }
+    }
     .site-footer {
       border-top: 1px solid #dfe1e9;
       min-height: 66px;
@@ -226,13 +290,20 @@
   <div class="page">
     <header class="site-header">
       <div class="wordmark">margen<strong>.</strong><span>STUDIO</span></div>
-      <div class="brand">by <img src="/assets/wayup.svg" alt="Way Up" width="40" height="40"></div>
+      <div class="header-details">
+        <a class="subscription-link" href="/cuenta">Mi cuenta</a>
+        <div class="brand">by <img src="/assets/wayup.svg" alt="Way Up" width="40" height="40"></div>
+      </div>
     </header>
     <main>
       <section class="intro" aria-labelledby="welcome-title">
         <h1 id="welcome-title">Presupuesta <span>con margen.</span></h1>
         <p>Calcula tus costes, decide cuánto cobrar y prepara un presupuesto listo para enviar.</p>
-        <a class="enter" href="/app">Entrar en MARGEN Studio</a>
+        <div class="welcome-actions">
+          <a class="enter" href="#miniprueba">Probar la IA</a>
+          <a class="studio-link" href="/app">Entrar en MARGEN Studio</a>
+          <a class="subscription-link" href="/suscripciones">Simular suscripción</a>
+        </div>
       </section>
       <figure class="preview" aria-label="Ejemplo de un presupuesto en MARGEN Studio">
         <div class="glass">
@@ -246,11 +317,121 @@
           </dl>
         </div>
       </figure>
+      <section id="miniprueba" class="trial" aria-labelledby="trial-title">
+        <div>
+          <h2 id="trial-title">Una miniprueba de MARGEN</h2>
+          <p>Describe un proyecto y la IA te propondrá las tareas y horas estimadas.</p>
+          <p>Incluye una generación por cuenta y por dirección IP. Si compartes conexión, la prueba puede estar ya utilizada.</p>
+        </div>
+        <form id="trial-form">
+          <label for="trial-description">¿Qué necesitas entregar?</label>
+          <textarea id="trial-description" disabled required minlength="20" maxlength="3000"
+            placeholder="Por ejemplo, una web de cinco páginas para un taller."
+            aria-describedby="trial-privacy"></textarea>
+          <p id="trial-privacy" class="privacy">Envía solo una descripción del trabajo. Groq la usa para generar la sugerencia.</p>
+          <a id="trial-account-link" class="enter" href="/cuenta?desde=miniprueba" hidden>Activar mi miniprueba</a>
+          <button id="trial-submit" class="enter" type="submit" disabled>Generar miniprueba</button>
+          <p id="trial-status" role="status"></p>
+        </form>
+        <div id="trial-result" class="trial-results" hidden>
+          <h3 id="trial-result-heading" tabindex="-1">Tareas estimadas</h3>
+          <ul id="trial-tasks"></ul>
+          <div id="trial-assumptions-box" hidden>
+            <h3>Supuestos de la estimación</h3>
+            <ul id="trial-assumptions"></ul>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="site-footer">
       <span>MARGEN Studio by Way Up</span>
       <span>Presupuestos y rentabilidad</span>
     </footer>
   </div>
+  <script type="module">
+    const form = document.getElementById('trial-form')
+    const description = document.getElementById('trial-description')
+    const button = document.getElementById('trial-submit')
+    const status = document.getElementById('trial-status')
+    const accountLink = document.getElementById('trial-account-link')
+    const result = document.getElementById('trial-result')
+    const number = new Intl.NumberFormat('es-ES')
+    let available = false
+
+    async function checkTrial(report = true) {
+      try {
+        const response = await fetch('/api/groq/trial')
+        const payload = await response.json()
+        if (!response.ok && response.status !== 401) throw new Error(payload.error)
+        const state = response.status === 401 ? 'sign_in_required' : payload.state
+        const needsAccount = state === 'registration_required' || state === 'sign_in_required'
+        accountLink.hidden = !needsAccount
+        button.hidden = needsAccount
+        available = state === 'available'
+        description.disabled = !available
+        if (report || state === 'pending' || needsAccount) status.textContent = {
+          available: '',
+          registration_required: 'Crea tu cuenta de MARGEN para generar tu miniprueba.',
+          sign_in_required: 'Inicia sesión para generar tu miniprueba.',
+          used: 'La miniprueba ya se ha utilizado desde esta cuenta o esta conexión.',
+          pending: 'Hay una miniprueba en curso. Puedes comprobar su estado de nuevo.',
+          unavailable: 'La miniprueba no está disponible en este momento.',
+        }[state]
+        button.disabled = !available && state !== 'pending'
+        button.formNoValidate = state === 'pending'
+        button.textContent = state === 'pending' ? 'Comprobar disponibilidad' : 'Generar miniprueba'
+      } catch {
+        button.disabled = true
+        if (report) status.textContent = 'No se pudo comprobar el estado de la miniprueba.'
+      }
+    }
+
+    function showItems(id, entries) {
+      document.getElementById(id).replaceChildren(...entries.map(text => {
+        const item = document.createElement('li')
+        item.textContent = text
+        return item
+      }))
+    }
+
+    description.addEventListener('input', () => description.setCustomValidity(''))
+    form.addEventListener('submit', async event => {
+      event.preventDefault()
+      if (!available) {
+        await checkTrial()
+        return
+      }
+      const text = description.value.trim()
+      if (text.length < 20) {
+        description.setCustomValidity('Describe el proyecto con al menos 20 caracteres.')
+        description.reportValidity()
+        return
+      }
+      button.disabled = true
+      status.textContent = 'Preparando la estimación…'
+      try {
+        const response = await fetch('/api/groq/tasks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ description: text, target: 'initial', frequency: 'monthly' }),
+        })
+        const payload = await response.json()
+        if (!response.ok) throw new Error(payload.error)
+        available = false
+        description.disabled = true
+        showItems('trial-tasks', payload.tasks.map(task => task.name + ' · ' + number.format(task.hours) + ' h'))
+        showItems('trial-assumptions', payload.assumptions)
+        document.getElementById('trial-assumptions-box').hidden = !payload.assumptions.length
+        result.hidden = false
+        status.textContent = 'Miniprueba completada.'
+        document.getElementById('trial-result-heading').focus()
+      } catch (error) {
+        status.textContent = error.message || 'No se pudo generar la estimación.'
+        await checkTrial(false)
+      }
+    })
+
+    await checkTrial()
+  </script>
 </body>
 </html>

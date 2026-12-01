@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Cuenta de MARGEN Studio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #10152b;
+      --blue: #0029ff;
+      font: 16px/1.5 "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 86% 16%, #dce5ff, transparent 65%),
+        linear-gradient(155deg, #faf9f6, #edf2ff 68%, #fafbff 100%);
+    }
+    a { color: #1737a2; text-underline-offset: .17em; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    header, main { width: min(100% - 40px, 930px); margin-inline: auto; }
+    header {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #bdcae9;
+    }
+    header a { color: var(--ink); font-weight: 750; }
+    main {
+      display: grid;
+      min-height: calc(100svh - 76px);
+      align-items: center;
+      padding-block: 36px;
+    }
+    article {
+      width: min(100%, 700px);
+      justify-self: center;
+      overflow: hidden;
+      border: 1px solid #b7c9f0;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #fffffff0, #f7faffc4);
+      box-shadow: 0 16px 38px #132a901f, inset 0 1px 0 #fff;
+    }
+    @supports (backdrop-filter: blur(12px)) { article { backdrop-filter: blur(12px); } }
+    .heading {
+      padding: clamp(24px, 5vw, 46px);
+      color: #fff;
+      background: radial-gradient(ellipse at 100% 5%, #6155e9, transparent 62%),
+        linear-gradient(120deg, #14216c, #092cd6 70%, #30339e);
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 5.3vw, 3.5rem); line-height: 1.05; letter-spacing: -.055em; }
+    .body { padding: clamp(24px, 5vw, 46px); }
+    p { margin: 0 0 22px; max-width: 58ch; color: #46516b; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; }
+    form { margin: 0; }
+    .primary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 9px 16px;
+      border: 1px solid var(--blue);
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      font: inherit;
+      font-weight: 720;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .primary:hover { background: #001fca; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">Inicio de MARGEN Studio</a>
+    <img src="/assets/wayup.svg" alt="Way Up" width="42" height="42">
+  </header>
+  <main>
+    <article aria-labelledby="account-title">
+      <div class="heading"><h1 id="account-title">{{title}}</h1></div>
+      <div class="body">
+        <p>{{description}}</p>
+        <div class="actions">{{actions}}</div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
